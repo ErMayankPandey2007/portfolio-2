@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mayank Pandey — Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="A unique, lightweight, and responsive HTML+CSS portfolio." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    /* ===== CSS RESET (modern, minimal) ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    html:focus-within { scroll-behavior: smooth; }
+    body { min-height: 100vh; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+    img, picture, svg, video, canvas { max-width: 100%; display: block; }
+    input, button, textarea, select { font: inherit; }
+
+    /* ===== THEME TOKENS ===== */
+    :root {
+      --bg: hsl(0 0% 100%);
+      --fg: hsl(222 22% 10%);
+      --muted: hsl(222 15% 45%);
+      --card: hsl(0 0% 100% / 0.65);
+      --border: hsl(222 30% 90% / 0.6);
+      --primary: hsl(263 83% 58%);
+      --primary-2: hsl(199 89% 61%);
+      --accent: hsl(41 98% 55%);
+      --shadow: 0 10px 30px hsl(222 22% 10% / 0.12);
+      --radius: 1.25rem;
+      --space: clamp(16px, 2.8vw, 28px);
+      --maxw: 1120px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: hsl(222 45% 6%);
+        --fg: hsl(0 0% 100% / 0.94);
+        --muted: hsl(220 8% 72%);
+        --card: hsl(222 50% 4% / 0.6);
+        --border: hsl(222 30% 22% / 0.6);
+        --shadow: 0 10px 30px hsl(0 0% 0% / 0.35);
+      }
+    }
+
+    /* ===== PAGE LAYOUT ===== */
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, Apple Color Emoji, Segoe UI Emoji;
+      color: var(--fg);
+      background: radial-gradient(1200px 800px at 20% -10%, hsl(263 83% 58% / 0.25), transparent 50%),
+                  radial-gradient(1000px 600px at 100% 10%, hsl(199 89% 61% / 0.25), transparent 40%),
+                  conic-gradient(from 140deg at 50% -10%, hsl(41 98% 55% / 0.18), transparent 30%);
+      background-color: var(--bg);
+      line-height: 1.5;
+    }
+    .wrap { width: min(100% - 2*var(--space), var(--maxw)); margin-inline: auto; }
+
+    /* ===== TOP BAR ===== */
+    .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 70%, transparent); }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; padding: 10px var(--space); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.4px; }
+    .brand .logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: inset 0 -8px 16px hsl(0 0% 100% / 0.25); }
+    nav a { color: var(--fg); text-decoration: none; margin-left: 18px; opacity: 0.9; font-weight: 600; }
+    nav a:hover { opacity: 1; text-underline-offset: 4px; text-decoration: underline; }
+
+    /* ===== THEME TOGGLE (CSS only) ===== */
+    .controls { display: flex; align-items: center; gap: 14px; }
+    .toggle { position: relative; width: 56px; height: 30px; border-radius: 999px; background: var(--border); cursor: pointer; box-shadow: var(--shadow) inset; }
+    .toggle input { appearance: none; width: 100%; height: 100%; margin: 0; }
+    .toggle .knob { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #fff, hsl(0 0% 90%)); transition: transform 300ms cubic-bezier(.2,.8,.2,1); box-shadow: 0 6px 14px hsl(222 22% 10% / 0.2); }
+    #theme-toggle:checked + .knob { transform: translateX(26px); }
+
+    /* When checked, apply a dark theme to .page via sibling combinator */
+    #theme-toggle:checked ~ .page { --bg: hsl(222 45% 6%); --fg: hsl(0 0% 100% / 0.94); --muted: hsl(220 8% 72%); --card: hsl(222 50% 4% / 0.6); --border: hsl(222 30% 22% / 0.6); --shadow: 0 10px 30px hsl(0 0% 0% / 0.35); }
+
+    /* ===== HERO ===== */
+    header.hero { position: relative; padding: clamp(48px, 8vw, 100px) 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--space); align-items: center; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); backdrop-filter: blur(6px); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+    .heading { font-size: clamp(50px, 0.2vw, 68px); line-height: 1.05; font-weight: 900; letter-spacing: -0.02em; }
+    .subhead { margin-top: 12px; color: var(--muted); font-size: clamp(16px, 2.2vw, 20px); }
+
+    .cta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { padding: 12px 18px; border-radius: 999px; border: 1px solid var(--border); background: linear-gradient(180deg, color-mix(in srgb, var(--card) 70%, transparent), color-mix(in srgb, var(--card) 30%, transparent)); font-weight: 700; text-decoration: none; color: var(--fg); display: inline-flex; align-items: center; gap: 10px; box-shadow: var(--shadow); }
+    .btn.primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: white; border-color: transparent; }
+
+    .hero-card { border: 1px solid var(--border); background: var(--card); border-radius: 50%; padding: var(--space); box-shadow: var(--shadow); backdrop-filter: blur(8px); }
+    .hero-card .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .stat { padding: 14px; border-radius: 16px; border: 1px dashed var(--border); text-align: center; }
+    .stat strong { display: block; font-size: clamp(22px, 4vw, 32px); }
+    .stat span { color: var(--muted); font-size: 12px; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: clamp(44px, 7vw, 88px) 0; }
+    .section-title { font-size: clamp(22px, 3.8vw, 34px); font-weight: 900; margin-bottom: 14px; }
+    .section-sub { color: var(--muted); margin-bottom: 24px; }
+
+    /* ===== PROJECTS ===== */
+    .grid { display: grid; gap: var(--space); }
+    .projects { grid-template-columns: repeat(12, 1fr); }
+    .project-card { grid-column: span 4; border: 1px solid var(--border); border-radius: var(--radius); overflow: clip; background: var(--card); box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease; }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px hsl(222 22% 10% / 0.22); }
+    .project-cover { aspect-ratio: 16/10; background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 35%, transparent), color-mix(in srgb, var(--primary-2) 35%, transparent)); position: relative; display: grid; place-items: center; }
+    .project-cover svg { width: 38%; opacity: 0.9; }
+    .project-body { padding: 16px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip { font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: color-mix(in srgb, var(--card) 80%, transparent); }
+    @media (max-width: 1100px) { .project-card { grid-column: span 6; } }
+    @media (max-width: 700px) { .project-card { grid-column: span 12; } }
+
+    /* ===== SKILLS ===== */
+    .skills { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space); }
+    .skill { grid-column: span 3; border: 1px solid var(--border); border-radius: 16px; padding: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .meter { margin-top: 10px; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--primary-2)); width: var(--pct, 60%); }
+    @media (max-width: 1100px) { .skill { grid-column: span 4; } }
+    @media (max-width: 700px) { .skill { grid-column: span 6; } }
+
+    /* ===== TIMELINE ===== */
+    .timeline { position: relative; padding-left: 22px; }
+    .timeline::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--primary), var(--primary-2)); border-radius: 2px; }
+    .tl-item { position: relative; padding: 14px 0 14px 16px; }
+    .tl-item::before { content: ""; position: absolute; left: -2px; top: 20px; width: 10px; height: 10px; border: 2px solid white; outline: 2px solid var(--primary); background: var(--primary); border-radius: 50%; }
+    .when { font-weight: 800; font-size: 14px; opacity: 0.85; }
+    .what { font-size: 18px; font-weight: 700; }
+    .where { color: var(--muted); }
+
+    /* ===== CONTACT ===== */
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space); }
+    .card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); padding: var(--space); }
+    .list { list-style: none; padding-left: 0; display: grid; gap: 10px; }
+
+    @media (max-width: 900px) { .contact { grid-template-columns: 1fr; } }
+
+    /* ===== FOOTER ===== */
+    footer { padding: 28px 0 60px; color: var(--muted); font-size: 14px; text-align: center; }
+
+    /* ===== ACCESSIBILITY EXTRAS ===== */
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 10px; top: 10px; background: var(--card); border-radius: 8px; padding: 8px 12px; border: 1px solid var(--border); }
+
+    /* ===== PRINT ===== */
+    @media print {
+      nav, .controls, .project-cover, .cta { display: none !important; }
+      .project-card { break-inside: avoid; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+
+  <!-- Topbar with brand, nav, CSS-only theme toggle -->
+  <div class="topbar">
+    <div class="topbar-inner wrap">
+      <div class="brand" aria-label="Brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Mayank Pandey</span>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="controls" aria-label="Controls">
+        <label class="toggle" title="Toggle theme: Light/Dark">
+          <input id="theme-toggle" type="checkbox" />
+          <span class="knob" aria-hidden="true"></span>
+          <!-- The .page below will receive dark variables when checked -->
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page wrapper (used by theme toggle) -->
+  <div class="page">
+  <main id="main" class="wrap">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">Open for work</span>
+          <h4 class="heading">Hi, I’m Mayank — <br/>a <p class=" roles"  ><p>MERN STACK Developer</p><span>UI/UX Explorer</span><span>Problem Solver</span></p></h4>
+          <p class="subhead">I design and build clean, performant web experiences with a focus on accessibility and delightful micro‑interactions.</p>
+          <div class="cta">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn" href="mailto:mp04042007@gmail.com">Email Me</a>
+            <a class="btn" href="images/mayankResume.pdf" target="_blank" download>Download Résumé</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          
+            <img src="images/ppic1.jpg" alt="" style="border-radius: 50%;" height="450px" width="500px">
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="section-title">Selected Projects</h2>
+      <p class="section-sub">A mix of client work and personal experiments. Built with semantic HTML, modern CSS, and a sprinkle of creativity.</p>
+
+      <div class="grid projects">
+        <!-- Project 1 -->
+        <article class="project-card" aria-labelledby="p1-title">
+          <div class="project-cover" aria-hidden="true">
+            <!-- Inline SVG placeholder (replace with your screenshot) -->
+            <svg viewBox="0 0 100 100" role="img" aria-label="Dashboard illustration">
+              <rect x="8" y="12" width="84" height="16" rx="2" fill="white" opacity="0.9"/>
+              <rect x="8" y="34" width="52" height="54" rx="2" fill="white" opacity="0.9"/>
+              <rect x="64" y="34" width="28" height="54" rx="2" fill="white" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3 id="p1-title">Insight Dashboard</h3>
+            <p>A responsive analytics dashboard with card-based layout, CSS grid, and adaptive theming. Lighthouse 100/100 for accessibility.</p>
+            <div class="chips">
+              <span class="chip">HTML</span><span class="chip">CSS Grid</span><span class="chip">Accessibility</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card" aria-labelledby="p2-title">
+          <div class="project-cover" aria-hidden="true">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Portfolio gallery">
+              <circle cx="26" cy="30" r="18" fill="white" opacity="0.9"/>
+              <rect x="50" y="16" width="38" height="28" rx="4" fill="white" opacity="0.8"/>
+              <rect x="10" y="58" width="78" height="26" rx="4" fill="white" opacity="0.8"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3 id="p2-title">Gallery Microsite</h3>
+            <p>Art portfolio site with Masonry‑like layout using only CSS. Includes CSS‑only lightbox and keyboard navigation.</p>
+            <div class="chips">
+              <span class="chip">Flexbox</span><span class="chip">Scroll Snap</span><span class="chip">No JS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card" aria-labelledby="p3-title">
+          <div class="project-cover" aria-hidden="true">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Landing page">
+              <rect x="10" y="14" width="80" height="18" rx="3" fill="white" opacity="0.85"/>
+              <rect x="10" y="38" width="80" height="18" rx="3" fill="white" opacity="0.7"/>
+              <rect x="22" y="64" width="56" height="22" rx="11" fill="white" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3 id="p3-title">SaaS Landing</h3>
+            <p>Conversion‑focused page with glassmorphism hero, sticky pricing, and responsive fluid typography.</p>
+            <div class="chips">
+              <span class="chip">Glassmorphism</span><span class="chip">Fluid Type</span><span class="chip">Responsive</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card" aria-labelledby="p4-title">
+          <div class="project-cover" aria-hidden="true">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Mobile UI">
+              <rect x="30" y="8" width="40" height="84" rx="8" fill="white" opacity="0.9"/>
+              <rect x="34" y="16" width="32" height="12" rx="4" fill="white" opacity="0.8"/>
+              <rect x="34" y="34" width="32" height="42" rx="6" fill="white" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3 id="p4-title">Mobile UI Kit</h3>
+            <p>Pixel‑perfect component library for mobile web apps. Includes buttons, inputs, and modals with focus states.</p>
+            <div class="chips">
+              <span class="chip">Design System</span><span class="chip">Tokens</span><span class="chip">WCAG</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card" aria-labelledby="p5-title">
+          <div class="project-cover" aria-hidden="true">
+            <svg viewBox="0 0 100 100" role="img" aria-label="E‑commerce">
+              <rect x="8" y="12" width="84" height="20" rx="3" fill="white" opacity="0.9"/>
+              <rect x="8" y="38" width="38" height="48" rx="6" fill="white" opacity="0.8"/>
+              <rect x="50" y="38" width="42" height="24" rx="6" fill="white" opacity="0.8"/>
+              <rect x="50" y="66" width="42" height="20" rx="10" fill="white" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3 id="p5-title">Shop Experience</h3>
+            <p>Accessible store UI with semantic cards, cart badge, and CSS‑only quantity controls.</p>
+            <div class="chips">
+              <span class="chip">ARIA</span><span class="chip">Forms</span><span class="chip">State via CSS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="project-card" aria-labelledby="p6-title">
+          <div class="project-cover" aria-hidden="true">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Maps & charts">
+              <circle cx="24" cy="26" r="10" fill="white" opacity="0.8"/>
+              <polyline points="10,74 40,54 64,64 86,42" fill="none" stroke="white" stroke-width="4" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3 id="p6-title">Geo Analytics</h3>
+            <p>Map‑inspired data viz with pure CSS charts and custom properties powering themes.</p>
+            <div class="chips">
+              <span class="chip">Custom Props</span><span class="chip">Data Viz</span><span class="chip">No JS</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="section-title">Skills / Superpowers</h2>
+      <p class="section-sub">Practical strengths measured by impact. Adjust percentages to reflect your confidence.</p>
+      <div class="skills">
+        <div class="skill"><strong>  HTML5</strong><div class="meter" style="--pct: 95%"></div></div>
+        <div class="skill"><strong>  CSS3</strong><div class="meter" style="--pct: 92%"></div></div>
+        <div class="skill"><strong>Responsive Design</strong><div class="meter" style="--pct: 90%"></div></div>
+        <div class="skill"><strong>Accessibility (A11y)</strong><div class="meter" style="--pct: 85%"></div></div>
+        <div class="skill"><strong>Design Systems</strong><div class="meter" style="--pct: 82%"></div></div>
+        <div class="skill"><strong>Performance</strong><div class="meter" style="--pct: 80%"></div></div>
+        <div class="skill"><strong>Animations</strong><div class="meter" style="--pct: 78%"></div></div>
+        <div class="skill"><strong>Basic/Advance JS</strong><div class="meter" style="--pct: 70%"></div></div>
+        <div class="skill"><strong>Tailwind CSS</strong><div class="meter" style="--pct: 85%"></div></div>
+        <div class="skill"><strong> Python(Django)</strong><div class="meter" style="--pct: 70%"></div></div>
+        <div class="skill"><strong>Bootstrap</strong><div class="meter" style="--pct: 90%"></div></div>
+        <div class="skill"><strong>MERN</strong><div class="meter" style="--pct: 70%"></div></div>
+        <div class="skill"><strong>Git&Github</strong><div class="meter" style="--pct: 60%"></div></div>
+        <div class="skill"><strong>Vs code</strong><div class="meter" style="--pct: 90%"></div></div>
+        <div class="skill"><strong>React.js</strong><div class="meter" style="--pct: 90%"></div></div>
+      </div>
+    </section>
+
+    <section id="contact">
+  <div class="contact-container">
+    <div class="contact-form">
+      <form action="">
+        <label for="name">Enter Your Name</label>
+        <input id="name" name="name" type="text" placeholder="Enter your name here..." required><br><br>
+
+        <label for="email">Enter Email</label>
+        <input id="email" name="email" type="email" placeholder="Enter your email here..." required><br><br>
+
+        <label for="message">Enter Message</label>
+        <textarea id="message" name="message" placeholder="Enter your message..." required></textarea><br><br>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+    <div class="contact-img">
+      <img src="images/contact.jpg" alt="Contact Image">
+    </div>
+  </div>
+</section>
+
+    <!-- EXPERIENCE / TIMELINE -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-sub">A quick timeline of roles and highlights.</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="when">June 2025 — Present</div>
+          <div class="what">Frontend Developer (Intern)</div>
+          <div class="where">Digicoder Technology</div
